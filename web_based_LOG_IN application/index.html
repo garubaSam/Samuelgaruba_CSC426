@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Modern Style</title>
+    <style>
+        /* Base page setup */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* The Box containing the login form */
+        .login-container {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px; /* Ensures it doesn't get too wide on desktop */
+            margin: 20px; /* Adds breathing room on mobile screens */
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #333333;
+        }
+
+        /* Form Layout */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #666666;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        /* Highlight input box when clicked */
+        input:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+
+        /* Button Layout */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        button {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-login {
+            background-color: #4a90e2;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-login:hover {
+            background-color: #357abd;
+        }
+
+        .btn-reset {
+            background-color: #f0f0f0;
+            color: #333333;
+        }
+
+        .btn-reset:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Message Box Area */
+        .message-box {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.9rem;
+            display: none; /* Hidden by default until JS triggers it */
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Welcome Back</h2>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username...">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password...">
+            </div>
+            
+            <div class="button-group">
+                <button type="submit" class="btn-login">Log In</button>
+                <button type="button" id="resetBtn" class="btn-reset">Reset</button>
+            </div>
+        </form>
+
+        <div id="messageBox" class="message-box"></div>
+    </div>
+
+    <script>
+        // Grab elements from the page so JavaScript can talk to them
+        const loginForm = document.getElementById('loginForm');
+        const resetBtn = document.getElementById('resetBtn');
+        const messageBox = document.getElementById('messageBox');
+
+        // What happens when you click Submit/Log In
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Stop page from refreshing automatically
+
+            // Get whatever text the user typed in
+            const usernameValue = document.getElementById('username').value.trim();
+            const passwordValue = document.getElementById('password').value.trim();
+
+            // 1. Basic validation: Are the fields empty?
+            if (usernameValue === "" || passwordValue === "") {
+                showMessage("Please fill in all fields.", "error");
+                return;
+            }
+
+            // 2. Simulated Mock Authentication Check
+            // Hardcoded credentials for testing: admin / password123
+            if (usernameValue === "admin" && passwordValue === "password123") {
+                showMessage("Login successful! Welcome back.", "success");
+            } else {
+                showMessage("Invalid username or password. Try again.", "error");
+            }
+        });
+
+        // What happens when you click Reset
+        resetBtn.addEventListener('click', function() {
+            loginForm.reset(); // Clears text input fields
+            messageBox.style.display = "none"; // Hides message box
+            messageBox.className = "message-box"; // Resets styles
+        });
+
+        // Helper function to easily handle showing messages
+        function showMessage(text, statusClass) {
+            messageBox.innerText = text;
+            messageBox.className = "message-box " + statusClass; // Adds 'success' or 'error' styling
+        }
+    </script>
+</body>
+</html>
